@@ -1,6 +1,19 @@
 import app.util.Mtproto as Mtproto
 from app.util.StringOperation import padding, current_solar_date, persian_numeral
 
+def channel_about(channels_num):
+    """Footer shared by every channel message: explains how the channel works."""
+    return (
+        "\n<b>🤖 پروکسی‌گرام چطور کار می‌کنه؟</b>\n"
+        f"🔍 پروکسی‌گرام پیام‌های <b>{channels_num}</b> کانال پروکسی رو هر لحظه می‌خونه "
+        "و پروکسی‌هاشون رو به‌صورت یکتا ذخیره می‌کنه.\n"
+        "🖥 بعد روی یه سرور با اینترنت ایران، با یه نسخه تلگرام دونه‌دونه پروکسی‌ها رو امتحان می‌کنه: "
+        "اول پینگشون رو چک می‌کنه، بعد با دانلود یه فایل کوچیک سرعت دانلودشون رو حساب می‌کنه.\n"
+        "🏆 در آخر بهترین‌ها رو از نظر سرعت و پینگ انتخاب می‌کنه و همین پیام رو هر ۵ دقیقه یه بار آپدیت می‌کنه "
+        "تا همیشه لیست تازه‌ی بهترین پروکسی‌ها در دسترس باشه.\n"
+        "🆔 @mtprotoAI"
+    )
+
 
 def country_flag(country_code):
     if not country_code or len(country_code) != 2:
@@ -45,8 +58,7 @@ def create_message(proxies, connect_num, total, channels_num):
     message += f"📡 <b>{channels_num}</b> کانال پروکسی دائم در حال بررسی شدن هستند.\n"
     # message += f"پست‌ها را با دوستان و عزیزانتان به اشتراک بگذارید. 🙏😍\n"
     message += f"📅 آخرین آپدیت: <i>{current_date}</i>\n"
-    message += f"\nپروکسی‌گرام، اولین و تنها کانال تلگرام که سرعت پروکسی‌ها رو بررسی می‌کنه و بهترین‌ها رو ارائه می‌ده!"
-    message += "\n🆔 @mtprotoAI"
+    message += channel_about(channels_num)
     return message
 
 
@@ -72,6 +84,5 @@ def create_message_iran(proxies, connect_num, total, channels_num):
     )
     message += f"📡 <b>{channels_num}</b> کانال پروکسی دائم در حال بررسی شدن هستند.\n"
     message += f"📅 آخرین آپدیت: <i>{current_date}</i>\n"
-    message += f"\nپروکسی‌گرام، اولین و تنها کانال تلگرام که سرعت پروکسی‌ها رو بررسی می‌کنه و بهترین‌ها رو ارائه می‌ده!"
-    message += "\n🆔 @mtprotoAI"
+    message += channel_about(channels_num)
     return message
